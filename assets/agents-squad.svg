@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" width="960" height="200" role="img" aria-label="The 4 PaperPilot Agents">
+  <rect width="960" height="200" rx="18" fill="#0f172a"/>
+
+  <rect x="28" y="28" width="212" height="144" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="48" y="64" font-size="16" font-weight="bold" fill="#f59e0b" font-family="Segoe UI, sans-serif">Picker Agent</text>
+  <text x="48" y="92" font-size="13" fill="#e2e8f0" font-family="Segoe UI, sans-serif">Reads 30 daily papers</text>
+  <text x="48" y="114" font-size="13" fill="#94a3b8" font-family="Segoe UI, sans-serif">Picks best CPU demo</text>
+  <text x="48" y="144" font-size="12" fill="#f59e0b" font-family="Consolas, monospace">paper-picker/SKILL.md</text>
+
+  <rect x="259" y="28" width="212" height="144" rx="14" fill="#1e293b" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="279" y="64" font-size="16" font-weight="bold" fill="#fb7185" font-family="Segoe UI, sans-serif">Explainer Agent</text>
+  <text x="279" y="92" font-size="13" fill="#e2e8f0" font-family="Segoe UI, sans-serif">Zero-jargon breakdown</text>
+  <text x="279" y="114" font-size="13" fill="#94a3b8" font-family="Segoe UI, sans-serif">Analogy + honest limits</text>
+  <text x="279" y="144" font-size="12" fill="#fb7185" font-family="Consolas, monospace">paper-explainer/SKILL.md</text>
+
+  <rect x="490" y="28" width="212" height="144" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="510" y="64" font-size="16" font-weight="bold" fill="#38bdf8" font-family="Segoe UI, sans-serif">Builder Agent</text>
+  <text x="510" y="92" font-size="13" fill="#e2e8f0" font-family="Segoe UI, sans-serif">Generates Gradio UI</text>
+  <text x="510" y="114" font-size="13" fill="#94a3b8" font-family="Segoe UI, sans-serif">Tests &amp; fixes imports</text>
+  <text x="510" y="144" font-size="12" fill="#38bdf8" font-family="Consolas, monospace">demo-builder/SKILL.md</text>
+
+  <rect x="721" y="28" width="212" height="144" rx="14" fill="#1e293b" stroke="#2dd4bf" stroke-width="1.5"/>
+  <text x="741" y="64" font-size="16" font-weight="bold" fill="#2dd4bf" font-family="Segoe UI, sans-serif">Writer Agent</text>
+  <text x="741" y="92" font-size="13" fill="#e2e8f0" font-family="Segoe UI, sans-serif">X (&lt;=280) + LinkedIn</text>
+  <text x="741" y="114" font-size="13" fill="#94a3b8" font-family="Segoe UI, sans-serif">Clear, human voice</text>
+  <text x="741" y="144" font-size="12" fill="#2dd4bf" font-family="Consolas, monospace">post-writer/SKILL.md</text>
+</svg>
