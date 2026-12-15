@@ -1,0 +1,6 @@
+requests
+python-dotenv
+google-genai
+openai
+gradio
+huggingface_hub
