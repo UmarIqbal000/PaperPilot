@@ -1,54 +1,134 @@
-# PaperPilot
+<div align="center">
 
-An automated 4-agent Python pipeline that turns a new AI paper from Hugging Face Daily Papers into a working Gradio demo, a GitHub repository, a Hugging Face Space, and ready-to-post X and LinkedIn drafts — with a mandatory human review gate before publishing.
+# ✈️ PaperPilot
 
-## How It Works
+**Turn one fresh AI paper a day into a working Gradio demo, a GitHub repo, a Hugging Face Space, and ready-to-post social drafts — in about 10 minutes.**
 
-```text
-HF Daily Papers ──▶ Picker Agent ──▶ Explainer Agent ──▶ Builder Agent (test & retry x3)
-                                                               │
-                                                               ▼
-Human Review Gate (y/n) ◀── Post Writer Agent (X + LinkedIn) ◀─┘
-       │
-       ▼ (on y)
-GitHub Repo (gh) + Hugging Face Space + Update data/seen.json
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Gradio](https://img.shields.io/badge/UI-Gradio-FF7C00?style=for-the-badge&logo=gradio&logoColor=white)](https://www.gradio.app/)
+[![Hugging Face Daily Papers](https://img.shields.io/badge/Feed-HF%20Daily%20Papers-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/papers)
+[![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
+
+*Paper in. Working app out. Human in the loop.* ✨
+
+</div>
+
+---
+
+## 🎯 Why PaperPilot?
+
+Reading AI papers is fun. **Shipping** a tiny working demo of an idea every day is how you actually learn it — and how other builders notice your work.
+
+PaperPilot automates the heavy lifting (fetching, picking, explaining, scaffolding, testing, and drafting) while keeping **you** in the pilot's seat at the final review gate.
+
+---
+
+## 🧭 How the Pipeline Works
+
+```mermaid
+flowchart LR
+    A["📰 HF Daily Papers"] --> B["🎯 Picker Agent"]
+    B --> C["💡 Explainer Agent"]
+    C --> D["🛠️ Builder Agent"]
+    D --> E{"🧪 Headless Test\n(up to 3 retries)"}
+    E -- "Pass" --> F["✍️ Post Writer Agent"]
+    E -- "Fail" --> G["🔄 Try Runner-Up"]
+    G --> C
+    F --> H{"👀 Human Review Gate\nPublish? (y/n)"}
+    H -- "y" --> I["🚀 GitHub + HF Space\n+ Update seen.json"]
+    H -- "n" --> J["🛑 Exit Safely"]
 ```
 
-1. **Fetch (`fetch.py`)**: Pulls today's papers from `https://huggingface.co/api/daily_papers`.
-2. **Pick (`pick.py`)**: Uses `.agent/skills/paper-picker/SKILL.md` to score unseen papers for CPU demo-ability, visual payoff, and safety.
-3. **Explain (`explain.py`)**: Uses `.agent/skills/paper-explainer/SKILL.md` to produce a plain-language summary (problem, core idea, analogy, why it matters, honest limits).
-4. **Build & Test (`build_demo.py`)**: Uses `.agent/skills/demo-builder/SKILL.md` to generate `app.py`, `requirements.txt`, and `README.md` in `demos/<YYYY-MM-DD>-<slug>/`, then runs `python -c "import app"` (60s timeout) with up to 3 self-healing retries.
-5. **Write Posts (`write_posts.py`)**: Uses `.agent/skills/post-writer/SKILL.md` to draft an X post (<= 280 weighted chars) and a LinkedIn post.
-6. **Review Gate & Publish (`main.py`, `publish.py`)**: Prints everything for human review and only pushes to GitHub + Hugging Face Spaces after you type `y`.
+---
 
-## Setup
+## 🤖 Meet the 4 Agents
 
-1. **Create and activate a virtual environment**:
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
-   ```
-2. **Configure `.env`** (copy from `.env.example`):
-   - Set `NVIDIA_API_KEY` (for NVIDIA NIM) or `GEMINI_API_KEY` (for Google Gemini).
-   - For publishing (`Stage 5`), set `HF_TOKEN` and authenticate GitHub CLI (`gh auth login`).
+Each agent reads its instructions directly from `.agent/skills/` at runtime — edit the markdown files to tune PaperPilot's taste and voice!
 
-## Usage
+| Agent | Module | Skill File | What It Does |
+| :--- | :--- | :--- | :--- |
+| 🎯 **Picker** | [`pick.py`](src/paperpilot/pick.py) | [`paper-picker`](.agent/skills/paper-picker/SKILL.md) | Scores unseen papers on CPU demo-ability, 10-second visual payoff, and safety. |
+| 💡 **Explainer** | [`explain.py`](src/paperpilot/explain.py) | [`paper-explainer`](.agent/skills/paper-explainer/SKILL.md) | Turns dense abstracts into problem, core idea, analogy, why it matters, and honest limits. |
+| 🛠️ **Builder** | [`build_demo.py`](src/paperpilot/build_demo.py) | [`demo-builder`](.agent/skills/demo-builder/SKILL.md) | Writes a `<100`-line CPU Gradio app, runs `python -c "import app"`, and self-heals errors. |
+| ✍️ **Writer** | [`write_posts.py`](src/paperpilot/write_posts.py) | [`post-writer`](.agent/skills/post-writer/SKILL.md) | Drafts an X post (`<= 280` weighted chars) and a human-sounding LinkedIn post. |
 
-- **Dry run** (fetch, pick, and explain only):
+---
+
+## 🚀 Quick Start (5 Minutes)
+
+<details open>
+<summary><b>1. Clone & install dependencies</b></summary>
+
+```powershell
+git clone https://github.com/UmarIqbal000/PaperPilot.git
+cd PaperPilot
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+</details>
+
+<details>
+<summary><b>2. Configure your <code>.env</code></b></summary>
+
+Copy `.env.example` to `.env` and add your keys (never commit `.env`!):
+
+```env
+# Use NVIDIA NIM (default) or Gemini
+LLM_PROVIDER=nvidia
+NVIDIA_API_KEY=your_nvidia_nim_api_key
+NVIDIA_MODEL=qwen/qwen4-35b-a3b
+
+# Or use Google Gemini
+# LLM_PROVIDER=gemini
+# GEMINI_API_KEY=your_gemini_api_key
+# GEMINI_MODEL=gemini-2.5-flash
+
+# Required only for publishing (Stage 5)
+HF_TOKEN=your_hf_write_token
+GITHUB_USER=your_github_username
+```
+
+</details>
+
+<details>
+<summary><b>3. Take your first flight ✈️</b></summary>
+
+- **Dry run** (fetch, pick, and explain today's paper):
   ```powershell
   python -m src.paperpilot.main --dry
   ```
-- **Build & draft without publishing**:
+- **Build & draft** (generates the Gradio demo + social posts without publishing):
   ```powershell
   python -m src.paperpilot.main --no-publish
   ```
-- **Full interactive run** (prompts `Publish? (y/n)`):
+- **Full interactive run** (prompts `Publish? (y/n)` before pushing anywhere):
   ```powershell
   python -m src.paperpilot.main
   ```
 
-## Attribution & Honesty Rules
+</details>
 
-- Every generated demo is labeled as an **independent toy re-implementation**, links to the original arXiv paper, and never implies authorship.
-- Nothing is published or posted without explicit human approval at the review gate.
+---
+
+## 🧪 Example Output
+
+Check out a real demo generated by PaperPilot in [`demos/2026-12-16-normal-is-relative-time-series-anomaly-d/`](demos/2026-12-16-normal-is-relative-time-series-anomaly-d/):
+
+- Launches locally with `python app.py`
+- Uses pure CPU (`gradio` + `numpy`)
+- Includes a clear attribution banner linking to the original arXiv paper
+
+---
+
+## 🤝 Two Golden Rules
+
+1. **Always credit the authors**: Every demo is clearly labeled as an *independent toy re-implementation* with a link to the original paper. Never imply the authors built it.
+2. **Keep the human in the loop**: PaperPilot never auto-publishes or auto-posts. You review the demo, check the tone, and type `y` when it's ready to fly.
+
+---
+
+<div align="center">
+<sub>Built with ❤️ for builders who ship daily.</sub>
+</div>
