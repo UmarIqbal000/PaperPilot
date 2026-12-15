@@ -33,24 +33,22 @@ PaperPilot automates the heavy lifting (fetching, picking, explaining, scaffoldi
   <img src="assets/pipeline-diagram.svg" alt="PaperPilot 4-Stage Pipeline" width="100%" />
 </div>
 
-<details>
-<summary><b>View interactive Mermaid flowchart</b></summary>
-
 ```mermaid
-flowchart LR
-    A["📰 HF Daily Papers"] --> B["🎯 Picker Agent"]
-    B --> C["💡 Explainer Agent"]
-    C --> D["🛠️ Builder Agent"]
-    D --> E{"🧪 Headless Test\n(up to 3 retries)"}
-    E -- "Pass" --> F["✍️ Post Writer Agent"]
-    E -- "Fail" --> G["🔄 Try Runner-Up"]
-    G --> C
-    F --> H{"👀 Human Review Gate\nPublish? (y/n)"}
-    H -- "y" --> I["🚀 GitHub + HF Space\n+ Update seen.json"]
-    H -- "n" --> J["🛑 Exit Safely"]
+flowchart TD
+    A["📰 HF Daily Papers\n(fetch.py)"] --> B["🧹 Filter seen.json"]
+    B --> C["🎯 Picker Agent\n(pick.py)"]
+    C --> D["💡 Explainer Agent\n(explain.py)"]
+    D --> E["🛠️ Builder Agent\n(build_demo.py)"]
+    E --> F{"🧪 Headless Test\npython -c 'import app'"}
+    F -- "Pass" --> G["✍️ Post Writer Agent\n(write_posts.py)"]
+    F -- "Fail (retry <= 3)" --> E
+    F -- "Still Fails" --> H["🔄 Runner-Up Paper"]
+    H --> D
+    G --> I{"👀 Human Review Gate\nPublish? (y/n)"}
+    I -- "y" --> J["🚀 Publish to GitHub & HF Space\n(publish.py)"]
+    J --> K["✅ Mark ID in data/seen.json"]
+    I -- "n" --> L["🛑 Exit Without Publishing"]
 ```
-
-</details>
 
 ---
 
