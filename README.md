@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/banner.jpg" alt="PaperPilot — Paper in, working app out" width="100%" />
+
 # ✈️ PaperPilot
 
 **Turn one fresh AI paper a day into a working Gradio demo, a GitHub repo, a Hugging Face Space, and ready-to-post social drafts — in about 10 minutes.**
